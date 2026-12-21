@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasta night</title>
+<meta name="claude:search" content="A cute, playful dinner invitation page with an interactive black cat mascot you can pet and tap. The visitor picks a December date on a little calendar, answers a few taste questions, chooses one of five pasta dishes, and sends their picks over WhatsApp. Bubbly fonts, white and tomato-red, like a sticker-style invite card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff7f3;--ink:#1d1416;--cat:#141414;--red:#e8452c;--pink:#ffd9d2;--soft:#fff;--mute:#8a7a7c;--line:#f1d9d3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.pop{font-family:"Mochiy Pop One",Nunito,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,8vw,46px)}h2{font-size:clamp(24px,6vw,32px)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--red);color:#fff;font-family:"Mochiy Pop One",sans-serif;font-size:17px;box-shadow:0 5px 0 #b02f1b;transition:transform .1s;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b02f1b}
+.btn:disabled{background:#d9c9c6;box-shadow:0 5px 0 #bfaeab;cursor:not-allowed}
+.ghost{background:none;border:0;color:var(--mute);font-weight:800;min-height:44px;padding:0 10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:560px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 40px;min-height:100%;display:flex;flex-direction:column}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:8px;transition:all .3s}
+.bub{position:relative;background:var(--soft);border:3px solid var(--cat);border-radius:22px;padding:10px 18px;font-weight:800;font-size:16px;line-height:1.3;width:max-content;max-width:min(300px,calc(100vw - 40px));text-align:center;text-wrap:balance;margin-bottom:16px;min-height:48px;display:flex;align-items:center;justify-content:center}
+.bub::before,.bub::after{content:"";position:absolute;left:50%;width:0;height:0;border-style:solid;border-color:transparent}
+.bub::before{bottom:-16px;margin-left:-11px;border-width:16px 11px 0;border-top-color:var(--cat)}
+.bub::after{bottom:-10px;margin-left:-7px;border-width:11px 7px 0;border-top-color:var(--soft)}
+.catw{position:relative;width:200px;cursor:grab;touch-action:none;user-select:none;transition:width .3s}
+.stage.small{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:40px 16px max(10px,env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,247,243,0),var(--bg) 45%);pointer-events:none}
+.small>*{pointer-events:auto}
+.stage.small{align-items:flex-end;padding-right:max(16px,env(safe-area-inset-right,0px))}
+.small .bub{font-size:15px;margin-bottom:14px;max-width:min(280px,calc(100vw - 32px));box-shadow:0 6px 14px -8px rgba(60,20,10,.35)}
+.small .bub::before{left:auto;right:52px;margin:0}.small .bub::after{left:auto;right:56px;margin:0}
+.bub{transition:opacity .35s,transform .35s}.bub.hide{opacity:0;transform:translateY(8px) scale(.95);pointer-events:none}
+
+.small .catw{width:128px}
+.dock .app{padding-bottom:300px}
+.catw svg{display:block;width:100%;height:auto;overflow:visible}
+.e,.gear{display:none}
+#cat[data-gear] .g-hat,#cat[data-gear] .g-spoon,#cat[data-gear] .g-apron,#cat[data-gear=together] .g-buddy{display:inline}
+#cat[data-gear=""] .gear{display:none}
+.catw.duo{margin-left:64px}.small .catw.duo{margin-left:44px}
+#cat[data-m=open] .e-open,#cat[data-m=happy] .e-happy,#cat[data-m=spark] .e-spark,#cat[data-m=squint] .e-squint,#cat[data-m=sleep] .e-sleep{display:inline}
+.tail{transform-origin:150px 232px;animation:wag 1.6s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(12deg)}}
+.spin{animation:spin .8s cubic-bezier(.5,0,.3,1.4)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jump{animation:jump .7s cubic-bezier(.3,0,.3,1)}
+@keyframes jump{30%{transform:translateY(-46px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.1,.9)}80%{transform:scale(.97,1.03)}}
+.wiggle{animation:wig .6s}
+@keyframes wig{20%{transform:rotate(-10deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.cough{animation:cough .25s 5}
+@keyframes cough{25%{transform:translate(-4px,2px)}75%{transform:translate(4px,-2px)}}
+.fx{position:absolute;pointer-events:none;font-size:24px;color:var(--red);animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+.puff{position:absolute;pointer-events:none;border-radius:50%;background:#b9b2b3;opacity:.85;animation:puff 1.6s ease-out forwards}
+@keyframes puff{to{transform:translate(var(--dx),-110px) scale(2.4);opacity:0}}
+.hint{color:var(--mute);font-size:14px;font-weight:700;margin-top:6px}
+.scr{display:none;flex-direction:column;gap:18px;padding-top:18px;animation:in .35s ease-out}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.c{text-align:center;align-items:center}
+.lead{font-size:17px;max-width:420px;margin:0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+</style>
+
+<main class="app">
+  <div class="stage" id="stage">
+    <div class="bub" id="bub" aria-live="polite">hi hi! pet me, I'm soft</div>
+    <div class="catw" id="catw" role="button" tabindex="0" aria-label="The cat. Tap or stroke it">
+      <svg id="cat" data-m="open" viewBox="0 0 230 260" aria-hidden="true">
+        <!-- tail -->
+        <g class="tail"><path d="M148 232 C186 236 208 212 204 180 C201 156 182 146 172 158 C166 166 172 174 180 170" stroke="#141414" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <!-- body -->
+        <path d="M76 128 C60 152 54 192 62 220 C67 238 84 246 110 246 C136 246 153 238 158 220 C166 192 160 152 144 128 Z" fill="#141414"/>
+        <ellipse cx="90" cy="242" rx="17" ry="10" fill="#141414"/>
+        <ellipse cx="130" cy="242" rx="17" ry="10" fill="#141414"/>
+        <path d="M110 208 Q111 228 110 246" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+        <g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M84 246 v-5"/><path d="M96 246 v-5"/><path d="M124 246 v-5"/><path d="M136 246 v-5"/></g>
+        <!-- apron (cook together) -->
+        <g class="gear g-apron"><path d="M84 158 Q110 168 136 158 L142 224 Q110 236 78 224 Z" fill="#fff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M110 206 C96 196 98 184 110 190 C122 184 124 196 110 206Z" fill="#e8452c"/><path d="M84 158 Q70 150 76 138 M136 158 Q150 150 144 138" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <!-- wooden spoon -->
+        <g class="gear g-spoon"><path d="M150 206 L178 136" stroke="#c98b4a" stroke-width="7" stroke-linecap="round"/><ellipse cx="182" cy="124" rx="10" ry="15" transform="rotate(22 182 124)" fill="#c98b4a" stroke="#141414" stroke-width="3"/><ellipse cx="152" cy="200" rx="12" ry="10" fill="#141414"/></g>
+        <!-- head -->
+        <path d="M50 100 C46 72 51 48 60 30 C63 23 69 21 73 26 C82 36 92 44 104 44 C108 43 112 43 116 44 C128 44 138 36 147 26 C151 21 157 23 160 30 C169 48 174 72 170 100 C167 132 141 148 110 148 C79 148 53 132 50 100 Z" fill="#141414"/>
+        <ellipse cx="68" cy="120" rx="11" ry="6" fill="#ff8f86" opacity=".85"/>
+        <ellipse cx="152" cy="120" rx="11" ry="6" fill="#ff8f86" opacity=".85"/>
+        <!-- eyes -->
+        <g class="e e-open"><circle cx="86" cy="98" r="16" fill="#fff"/><circle cx="134" cy="98" r="16" fill="#fff"/><circle id="eyeL" cx="86" cy="100" r="7" fill="#141414"/><circle id="eyeR" cx="134" cy="100" r="7" fill="#141414"/></g>
+        <g class="e e-happy" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"><path d="M72 102 Q86 84 100 102"/><path d="M120 102 Q134 84 148 102"/></g>
+        <g class="e e-spark" fill="#fff"><circle cx="86" cy="98" r="16"/><circle cx="134" cy="98" r="16"/><g fill="#141414"><path d="M86 87 L89 95 L97 98 L89 101 L86 109 L83 101 L75 98 L83 95Z"/><path d="M134 87 L137 95 L145 98 L137 101 L134 109 L131 101 L123 98 L131 95Z"/></g></g>
+        <g class="e e-squint" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M74 88 L96 98 L74 108"/><path d="M146 88 L124 98 L146 108"/></g>
+        <g class="e e-sleep" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M72 100 L100 100"/><path d="M120 100 L148 100"/></g>
+        <path d="M102 118 Q106 123 110 118 Q114 123 118 118" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- little doodle marks, like stickers -->
+        <g class="e e-happy"><path d="M186 44 C172 32 174 18 186 25 C198 18 200 32 186 44Z" fill="#e8452c" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/></g>
+        <g class="e e-spark" stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none"><path d="M172 28 L180 14"/><path d="M184 38 L198 32"/><path d="M162 20 L164 6"/><path d="M194 10 L197 18 L205 21 L197 24 L194 32 L191 24 L183 21 L191 18Z" fill="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="e e-squint"><path d="M182 30 C172 46 174 56 182 56 C190 56 192 46 182 30Z" fill="#fff" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><path d="M198 50 C193 58 194 63 198 63 C202 63 203 58 198 50Z" fill="#fff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="e e-sleep" fill="#141414" font-family="Mochiy Pop One, sans-serif"><text x="168" y="40" font-size="22">z</text><text x="186" y="24" font-size="16">z</text></g>
+        <!-- chef hat -->
+        <g class="gear g-hat" transform="rotate(-6 110 46)" stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M84 44 C70 40 70 18 86 20 C88 2 106 -2 112 10 C118 -2 136 2 134 20 C150 18 150 40 136 44 Z" fill="#fff"/>
+          <path d="M76 44 Q110 34 144 44 L142 60 Q110 52 78 60 Z" fill="#fff"/>
+          <path d="M92 52 Q96 44 100 40 M118 40 Q122 44 126 52" stroke-width="2.5" fill="none" opacity=".35"/>
+        </g>
+        <!-- buddy cat (cook together) -->
+        <g class="gear g-buddy" transform="translate(-62 98) scale(.6)">
+          <path d="M76 128 C60 152 54 192 62 220 C67 238 84 246 110 246 C136 246 153 238 158 220 C166 192 160 152 144 128 Z" fill="#141414"/>
+          <ellipse cx="90" cy="242" rx="17" ry="10" fill="#141414"/><ellipse cx="130" cy="242" rx="17" ry="10" fill="#141414"/>
+          <path d="M84 158 Q110 168 136 158 L142 224 Q110 236 78 224 Z" fill="#fff" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M50 100 C46 72 51 48 60 30 C63 23 69 21 73 26 C82 36 92 44 104 44 C108 43 112 43 116 44 C128 44 138 36 147 26 C151 21 157 23 160 30 C169 48 174 72 170 100 C167 132 141 148 110 148 C79 148 53 132 50 100 Z" fill="#141414"/>
+          <path d="M58 52 Q110 28 162 52 L166 66 Q110 46 54 66 Z" fill="#e8452c" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="86" cy="98" r="16" fill="#fff"/><circle cx="134" cy="98" r="16" fill="#fff"/><circle cx="90" cy="96" r="7" fill="#141414"/><circle cx="138" cy="96" r="7" fill="#141414"/>
+          <ellipse cx="68" cy="120" rx="11" ry="6" fill="#ff8f86"/><ellipse cx="152" cy="120" rx="11" ry="6" fill="#ff8f86"/>
+          <path d="M102 118 Q106 123 110 118 Q114 123 118 118" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="110" cy="190" r="26" fill="#e8452c" stroke="#141414" stroke-width="4"/>
+          <path d="M110 166 C104 158 96 160 94 164 C102 166 106 166 110 166 C114 160 122 158 128 162 C122 168 116 168 110 166Z" fill="#4c9a3d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="84" cy="196" rx="13" ry="11" fill="#141414"/><ellipse cx="136" cy="196" rx="13" ry="11" fill="#141414"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hint" id="hint">tap me · stroke me</div>
+  </div>
+
+  <!-- 1 welcome -->
+  <section class="scr c on" id="s0">
+    <h1>Pasta night<br>at Ari's?</h1>
+    <p class="lead">Your favourite food, cooked just for you. All you have to do is pick a day.</p>
+    <button class="btn" id="go1">Choose a date</button>
+  </section>
+
+  <!-- 2 date -->
+  <style>
+  .cal{background:var(--soft);border:3px solid var(--cat);border-radius:26px;padding:16px 12px 14px;box-shadow:0 6px 0 var(--cat)}
+  .cal h2{text-align:center;font-size:24px;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+  .wd{font-size:13px;font-weight:800;color:var(--mute);padding-bottom:4px}
+  .d{aspect-ratio:1;min-height:40px;border:0;border-radius:50%;background:none;font-weight:800;font-size:16px;position:relative}
+  .d:disabled{color:#d6c8c6;cursor:default}
+  .d.ok{background:var(--pink)}
+  .d.ok:hover{background:#ffc4b9}
+  .d.no{background:none;color:var(--mute);text-decoration:line-through}
+  .d.sel{background:var(--red);color:#fff;transform:scale(1.08)}
+  .d.today{padding-top:9px;box-shadow:inset 0 0 0 2px var(--cat)}
+  .d.today::after{content:"today";position:absolute;left:0;right:0;top:15%;font-size:9px;line-height:1;color:var(--ink)}
+  .note{background:var(--soft);border:3px dashed var(--red);border-radius:20px;padding:14px 16px;font-weight:700;display:none}
+  .note.on{display:block;animation:in .3s}
+  .note b{font-family:"Mochiy Pop One",sans-serif;font-weight:400;color:var(--red)}
+  </style>
+  <section class="scr" id="s1">
+    <div class="cal">
+      <h2>December</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="nav"><button class="ghost" data-back="0">← back</button><button class="btn" id="go2" disabled>Pick a day</button></div>
+  </section>
+
+  <!-- 3 questions -->
+  <style>
+  .q{display:flex;flex-direction:column;gap:10px}
+  .q h2{font-size:21px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .opt{border:3px solid var(--cat);background:var(--soft);border-radius:20px;padding:14px 12px;text-align:left;min-height:60px;box-shadow:0 4px 0 var(--cat);transition:transform .1s}
+  .opt b{display:block;font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:16px}
+  .opt span{font-size:14px;color:var(--mute);font-weight:700}
+  .opt[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 0 #b02f1b}
+  .opt[aria-pressed=true] span{color:#ffe3dd}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--cat);background:var(--soft);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800}
+  .chip[aria-pressed=true]{background:var(--cat);color:#fff;text-decoration:line-through}
+  .chip.all[aria-pressed=true]{text-decoration:none;background:var(--red);border-color:var(--red)}
+  textarea{width:100%;font:inherit;font-size:16px;border:3px solid var(--cat);border-radius:18px;padding:12px 16px;background:var(--soft);color:var(--ink);resize:vertical}
+  </style>
+  <section class="scr" id="s2">
+    <div class="q">
+      <h2>Who's cooking?</h2>
+      <div class="opts" data-q="mode">
+        <button class="opt" aria-pressed="false" data-v="Chef Ari"><b>Chef Ari</b><span>You've hired a personal chef. Sit, sip, be fed.</span></button>
+        <button class="opt" aria-pressed="false" data-v="Cook together"><b>Together</b><span>You stir, I chop, we both taste-test.</span></button>
+      </div>
+    </div>
+    <div class="q">
+      <h2>Any veggies you hate?</h2>
+      <div class="chips" id="veg"></div>
+    </div>
+    <div class="q">
+      <label for="notes" class="pop" style="font-size:21px;font-weight:400">Anything else I should know?</label>
+      <textarea id="notes" rows="3" placeholder="e.g. extra cheese, not too spicy, no garlic breath please…"></textarea>
+    </div>
+    <div class="nav"><button class="ghost" data-back="1">← back</button><button class="btn" id="go3" disabled>Next</button></div>
+  </section>
+
+  <!-- 4 pasta -->
+  <style>
+  .pl{display:flex;flex-direction:column;gap:12px}
+  .pc{border:3px solid var(--cat);background:var(--soft);border-radius:22px;box-shadow:0 4px 0 var(--cat);overflow:hidden}
+  .pc.sel{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+  .ph{display:flex;align-items:center;gap:12px;padding:10px 12px}
+  .ph svg{width:52px;height:52px;flex:none}
+  .pn{flex:1}
+  .pn b{display:block;font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:16px;line-height:1.2}
+  .pn span{font-size:13px;color:var(--mute);font-weight:800}
+  .arr{width:44px;height:44px;border-radius:50%;border:2px solid var(--cat);background:none;font-size:18px;flex:none;transition:transform .25s}
+  .pc.open .arr{transform:rotate(180deg)}
+  .pd{display:none;padding:0 16px 16px;border-top:2px dashed var(--line)}
+  .pc.open .pd{display:block;animation:in .25s}
+  .pd p{margin:12px 0 8px}
+  .ing{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .ing span{background:var(--pink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+  .pick{min-height:44px;font-size:15px;padding:0 20px;box-shadow:0 4px 0 #b02f1b}
+  .pc.sel .pick{background:var(--cat);box-shadow:0 4px 0 #000}
+  </style>
+  <section class="scr" id="s3">
+    <h2>Pick your pasta</h2>
+    <div class="pl" id="pl"></div>
+    <div class="nav"><button class="ghost" data-back="2">← back</button><button class="btn" id="go4" disabled>That one!</button></div>
+  </section>
+
+  <!-- 5 send -->
+  <style>
+  .sum{background:var(--soft);border:3px solid var(--cat);border-radius:22px;padding:14px 18px;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+  .sum dt{color:var(--mute);font-weight:800;font-size:14px}
+  .sum dd{margin:0;font-weight:800}
+  label{font-weight:800}
+  input{width:100%;font:inherit;font-size:17px;min-height:54px;border:3px solid var(--cat);border-radius:18px;padding:0 16px;background:var(--soft);color:var(--ink);margin-top:6px}
+  .err{color:var(--red);font-weight:800;font-size:14px;min-height:20px;margin:4px 0 0}
+  .send{width:100%}
+  .small2{font-size:14px;color:var(--mute);text-align:center;margin:0}
+  </style>
+  <section class="scr" id="s4">
+    <h2>Almost done!</h2>
+    <p class="lead">Here's everything you picked. Look good?</p>
+    <dl class="sum" id="sum"></dl>
+    <a class="btn send" id="send" href="#" target="_blank" rel="noopener">Send my picks to Ari</a>
+    <p class="small2">This opens WhatsApp with your picks already typed out. Just hit send and they come straight to me.</p>
+    <div class="nav"><button class="ghost" data-back="3">← back</button><button class="ghost" id="copy">Copy my answers</button></div>
+  </section>
+
+  <!-- 6 done -->
+  <style>
+  .env{width:220px;margin:0 auto}
+  .env svg{width:100%;height:auto;display:block}
+  .float{animation:fl 2.4s ease-in-out infinite}
+  @keyframes fl{50%{transform:translateY(-8px)}}
+  </style>
+  <section class="scr c" id="s5">
+    <div class="env float">
+      <svg viewBox="0 0 220 170" aria-hidden="true">
+        <g transform="translate(50 -6) scale(.55)">
+          <path d="M50 100 C46 72 51 48 60 30 C63 23 69 21 73 26 C82 36 92 44 104 44 C108 43 112 43 116 44 C128 44 138 36 147 26 C151 21 157 23 160 30 C169 48 174 72 170 100 C167 132 141 148 110 148 C79 148 53 132 50 100 Z" fill="#141414"/>
+          <g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M72 102 Q86 84 100 102"/><path d="M120 102 Q134 84 148 102"/></g>
+        </g>
+        <rect x="20" y="58" width="180" height="104" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
+        <path d="M24 64 L110 120 L196 64" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="110" cy="122" r="16" fill="#e8452c"/>
+        <path d="M110 130 C100 122 102 114 110 118 C118 114 120 122 110 130Z" fill="#fff"/>
+        <ellipse cx="90" cy="60" rx="10" ry="7" fill="#141414"/><ellipse cx="130" cy="60" rx="10" ry="7" fill="#141414"/>
+      </svg>
+    </div>
+    <h1>Yay, it's a date!</h1>
+    <p class="lead">Your picks are on their way to me. I'll text you back to confirm. Come hungry!</p>
+    <button class="ghost" id="again">← change my answers</button>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cat=$('cat'),catw=$('catw'),bub=$('bub'),stage=$('stage');
+const S={step:0,day:null,mode:null,taste:null,veg:[],pasta:null};
+
+/* ---------- cat ---------- */
+let moodT;
+let bubT;function say(t,mood,ms){bub.textContent=t;bub.classList.remove('hide');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.add('hide'),2800+t.length*60);if(mood){cat.dataset.m=mood;clearTimeout(moodT);moodT=setTimeout(()=>cat.dataset.m='open',ms||1800)}}
+function anim(c){catw.classList.remove('spin','jump','wiggle','cough');void catw.offsetWidth;catw.classList.add(c)}
+catw.addEventListener('animationend',()=>catw.classList.remove('spin','jump','wiggle','cough'));
+function fx(ch,x,y){const s=document.createElement('span');s.className='fx';s.textContent=ch;const r=stage.getBoundingClientRect();s.style.left=(x-r.left-10)+'px';s.style.top=(y-r.top-20)+'px';stage.appendChild(s);setTimeout(()=>s.remove(),1300)}
+const lines=[['meow! you came!','spark'],['pasta pasta pasta','happy'],['psst… Ari has been practising. act surprised.','squint'],['more pets please','happy'],['I get the leftover cheese, right?','spark'],['*happy wiggle*','happy'],['wheee!','spark'],['so sleepy… jk, pet me','sleep']];
+const moves=['spin','jump','wiggle'];
+let li=0,down=false,sx=0,sy=0,moved=0,lastPet=0;
+catw.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sy=e.clientY;moved=0});
+catw.addEventListener('pointermove',e=>{
+  // eyes follow
+  const r=catw.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width)),dy=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height));
+  $('eyeL').setAttribute('cx',86+dx*7);$('eyeL').setAttribute('cy',98+dy*6);$('eyeR').setAttribute('cx',134+dx*7);$('eyeR').setAttribute('cy',98+dy*6);
+  if(!down&&e.pointerType!=='mouse')return;
+  moved+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);
+  const now=Date.now();
+  if((down||e.pointerType==='mouse')&&moved>40&&now-lastPet>180){lastPet=now;fx('♥',e.clientX,e.clientY);say('purrrrr…','happy',1200)}
+});
+function tap(){const l=lines[li++%lines.length];say(l[0],l[1],1600);anim(moves[Math.floor(Math.random()*moves.length)])}
+catw.addEventListener('pointerup',e=>{if(down&&moved<25)tap();down=false});
+catw.addEventListener('pointerleave',()=>{down=false});
+catw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+function smoke(){const r=catw.getBoundingClientRect(),sr=stage.getBoundingClientRect();for(let i=0;i<9;i++){setTimeout(()=>{const p=document.createElement('span');p.className='puff';const z=18+Math.random()*18;p.style.width=p.style.height=z+'px';p.style.left=(r.left-sr.left+r.width*(.15+Math.random()*.7))+'px';p.style.top=(r.top-sr.top+r.height*.55)+'px';p.style.setProperty('--dx',(Math.random()*60-30)+'px');stage.appendChild(p);setTimeout(()=>p.remove(),1700)},i*110)}}
+
+/* ---------- steps ---------- */
+const talk=['hi hi! pet me, I\'m soft','which day works for you?','quick questions, no wrong answers','the best part. choose wisely','last step! send it to Ari','yay! see you soon'];
+function go(n){
+  S.step=n;
+  document.querySelectorAll('.scr').forEach((s,i)=>s.classList.toggle('on',i===n));
+  stage.classList.toggle('small',n>0&&n<5);document.body.classList.toggle('dock',n>0&&n<5);
+  $('hint').style.display=n===0?'':'none';
+  say(talk[n],n===5?'happy':null);
+  if(n===5){cat.dataset.m='happy';anim('jump')}
+  if(n===4)fillSum();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.back)));
+$('go1').addEventListener('click',()=>{anim('jump');go(1)});
+$('go2').addEventListener('click',()=>go(2));
+$('go3').addEventListener('click',()=>go(3));
+$('go4').addEventListener('click',()=>go(4));
+$('again').addEventListener('click',()=>go(1));
+
+/* ---------- calendar (December 2026, starts on a Tuesday) ---------- */
+const YEAR=2026,MON=11;
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const t=new Date(),todayD=(t.getFullYear()===YEAR&&t.getMonth()===MON)?t.getDate():(t<new Date(YEAR,MON,1)?1:32);
+const first=Math.max(todayD,20);
+const special={
+  21:{no:true,msg:'<b>Psst…</b> you have a shift today, remember? Pick another day.',cat:['nice try, go to work!','squint']},
+  22:{no:true,msg:'<b>Hey wait!</b> Aren\'t you out with your friends that day? Go have fun. Pick another day.',cat:['nuh-uh! friends first','squint']},
+  23:{msg:'<b>Lunch date?</b> I have a shift that day, but we can totally have lunch! Come over around 10. I just need to leave by 3:30 at the latest. Okay with you?',btn:'Lunch works for me!',label:'lunch, from ~10 am'}
+};
+function dayLabel(d){return WD[new Date(YEAR,MON,d).getDay()]+' '+d+' Dec'}
+function drawCal(){
+  const off=(new Date(YEAR,MON,1).getDay()+6)%7;
+  let h=['M','T','W','T','F','S','S'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=31;d++){
+    const on=d>=first,sp=special[d],cls=['d',on?(sp&&sp.no?'no':'ok'):'',S.day===d?'sel':'',d===todayD?'today':''].join(' ');
+    h+=`<button class="${cls}" data-d="${d}" ${on?'':'disabled'} aria-label="${dayLabel(d)}">${d}</button>`;
+  }
+  $('grid').innerHTML=h;
+}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.d');if(!b||b.disabled)return;
+  const d=+b.dataset.d,sp=special[d],n=$('note');
+  n.classList.add('on');
+  if(sp&&sp.no){S.day=null;n.innerHTML=sp.msg;say(sp.cat[0],sp.cat[1]);anim('wiggle');$('go2').disabled=true;$('go2').textContent='Pick a day'}
+  else if(sp){S.day=d;n.innerHTML=sp.msg;say('lunch date? I approve','spark');anim('jump');$('go2').disabled=false;$('go2').textContent=sp.btn}
+  else{S.day=d;n.innerHTML='<b>Ooh, '+dayLabel(d)+'!</b> Let\'s check our shift schedules and make sure we\'re both free that day.';say(dayLabel(d)+'? purrfect','happy');anim('spin');$('go2').disabled=false;$('go2').textContent='Lock it in'}
+  drawCal();
+});
+
+/* ---------- questions ---------- */
+const VEG=['Corn','Broccoli','Mushrooms','Bell pepper','Onion','Spinach'];
+$('notes').addEventListener('input',e=>{S.notes=e.target.value});
+$('veg').innerHTML=VEG.map(v=>`<button class="chip" aria-pressed="false" data-v="${v}">${v}</button>`).join('')+'<button class="chip all" aria-pressed="false" data-v="all">I eat everything!</button>';
+$('veg').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.v==='all'){S.veg=S.veg[0]==='all'?[]:['all'];say('a girl with no enemies. respect','spark')}
+  else{S.veg=S.veg.filter(v=>v!=='all');S.veg=S.veg.includes(b.dataset.v)?S.veg.filter(v=>v!==b.dataset.v):[...S.veg,b.dataset.v];if(S.veg.includes(b.dataset.v))say(b.dataset.v.toLowerCase()+'? banished forever','squint')}
+  drawVeg();
+});
+function drawVeg(){$('veg').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',S.veg.includes(c.dataset.v)))}
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  S[g.dataset.q]=b.dataset.v;drawOpts();
+  const r={'Chef Ari':['Chef Ari, at your service!','happy'],'Cook together':['team pasta! you\'re on tomato duty','happy'],'Spicy':['ooh, brave one','spark'],'Creamy':['creamy gang, yes','happy']}[b.dataset.v];
+  say(r[0],r[1]);anim('jump');
+}));
+function drawOpts(){document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',S[g.dataset.q]===o.dataset.v)));$('go3').disabled=!S.mode;cat.dataset.gear=S.mode==='Chef Ari'?'chef':S.mode?'together':'';catw.classList.toggle('duo',S.mode==='Cook together')}
+
+/* ---------- pasta ---------- */
+const PASTA=[
+ {id:'red',name:'Red sauce pasta',tag:'tangy · a little fiery',col:'#d9362b',desc:'Classic tomato sauce with garlic and a pinch of chilli. Basically a tomato with opinions.',ing:['tomatoes','garlic','chilli flakes','basil','parmesan'],cat:['bold choice. I like it','spark']},
+ {id:'white',name:'White sauce pasta',tag:'creamy · cheesy · mild',col:'#f3e6c8',desc:'Silky, buttery, cheesy sauce. A warm hug, but in a bowl.',ing:['butter','milk','garlic','cheese','herbs'],cat:['a hug in a bowl, yes please','happy']},
+ {id:'mix',name:'Mix (pink) sauce pasta',tag:'creamy meets tangy',col:'#ef8a7a',desc:'Can\'t decide between red and white? Me neither. So we\'re having both, in one pretty pink sauce.',ing:['tomatoes','cream','garlic','cheese','chilli'],cat:['indecisive queen. iconic','spark']},
+ {id:'aglio',name:'Aglio e olio',tag:'garlicky · simple · zesty',col:'#e2c879',desc:'Just garlic, olive oil and chilli. "Isn\'t that too plain?" Trust me. Okay fine, we can add cream. But I\'ll judge a little.',ing:['spaghetti','garlic','olive oil','chilli flakes','parsley'],cat:['no cream?? …okay, a little cream','squint']},
+ {id:'roast',name:'Roasted tomato (orange) sauce',tag:'smoky · a bit spicy',col:'#ef7d2d',desc:'Tomatoes and peppers roasted until they\'re charred and smoky, then blended into a bright orange sauce. Smoky, a bit spicy, and very orange.',ing:['roasted tomatoes','bell pepper','onion','garlic','chilli'],cat:['*cough cough* SO smoky *cough*','squint'],smoke:true}
+];
+function bowl(c){return `<svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="24" rx="22" ry="8" fill="${c}" stroke="#141414" stroke-width="3"/><path d="M8 22 Q14 18 20 22 T32 22 T44 21" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M4 24 Q6 44 26 46 Q46 44 48 24" fill="#fff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M18 46 h16" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>`}
+$('pl').innerHTML=PASTA.map(p=>`<div class="pc" id="p-${p.id}">
+  <div class="ph">${bowl(p.col)}<div class="pn"><b>${p.name}</b><span>${p.tag}</span></div><button class="arr" data-o="${p.id}" aria-expanded="false" aria-label="More about ${p.name}">▾</button></div>
+  <div class="pd"><p>${p.desc}</p><div class="ing">${p.ing.map(i=>`<span>${i}</span>`).join('')}</div><button class="btn pick" data-p="${p.id}">Pick this one</button></div>
+</div>`).join('');
+$('pl').addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]'),pk=e.target.closest('[data-p]'),hd=e.target.closest('.ph');
+  if(o||(hd&&!pk)){const id=(o||hd.querySelector('[data-o]')).dataset.o,c=$('p-'+id),op=!c.classList.contains('open');c.classList.toggle('open',op);c.querySelector('.arr').setAttribute('aria-expanded',op);if(op)say('ooh, '+PASTA.find(p=>p.id===id).name.toLowerCase()+'…');return}
+  if(pk){
+    const p=PASTA.find(x=>x.id===pk.dataset.p);S.pasta=p.id;drawPasta();
+    say(p.cat[0],p.cat[1],p.smoke?2600:1600);
+    if(p.smoke){anim('cough');smoke()}else{anim('spin');const r=catw.getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>fx('♥',r.left+r.width*(.2+Math.random()*.6),r.top+r.height*.4),i*120)}
+  }
+});
+function drawPasta(){PASTA.forEach(p=>{const c=$('p-'+p.id);c.classList.toggle('sel',S.pasta===p.id);c.querySelector('.pick').textContent=S.pasta===p.id?'Picked ✓':'Pick this one'});$('go4').disabled=!S.pasta}
+
+/* ---------- summary + send ---------- */
+function rows(){
+  const sp=special[S.day],p=PASTA.find(x=>x.id===S.pasta);
+  return [['Date',S.day?dayLabel(S.day)+(sp&&sp.label?' ('+sp.label+')':''):'—'],['Cooking',S.mode||'—'],['No thanks to',S.veg[0]==='all'?'nothing, I eat everything':(S.veg.join(', ')||'nothing')],['Pasta',p?p.name:'—']].concat((S.notes||'').trim()?[['Notes',S.notes.trim()]]:[]);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fillSum(){$('sum').innerHTML=rows().map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');upd()}
+function msg(){return 'Hi Ari! Here are my pasta night picks 🍝\n\n'+rows().map(([k,v])=>k+': '+v).join('\n')}
+function upd(){$('send').href='https://wa.me/?text='+encodeURIComponent(msg())}
+$('send').addEventListener('click',e=>{
+  setTimeout(()=>go(5),400);
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('copy').textContent='Copied!'}catch(_){$('copy').textContent='Couldn\'t copy'}setTimeout(()=>$('copy').textContent='Copy my answers',1800)});
+
+/* ---------- keep state across reloads ---------- */
+function start(d){
+  Object.assign(S,d&&typeof d==='object'?d:{});
+  if(!Array.isArray(S.veg))S.veg=[];
+  $('notes').value=S.notes||'';
+  drawCal();drawVeg();drawOpts();drawPasta();
+  if(S.day){const sp=special[S.day];$('go2').disabled=false;$('go2').textContent=sp&&sp.btn?sp.btn:'Lock it in'}
+  go(S.step|0);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
